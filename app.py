@@ -57,7 +57,9 @@ try:
         st.caption("Zero capacity is shown as 0% utilization by convention. Binding capacity alone is not proof of a profitable expansion.")
     with t3:
         st.subheader("Capacity sensitivity")
-        st.bar_chart(sen.pivot_table(index="Resource",columns="Change (%)",values="Delta",aggfunc="first"))
+        chart = sen.copy()
+        chart["Capacity change"] = chart["Change (%)"].map(lambda n: f"{n:+g}%")
+        st.bar_chart(chart, x="Resource", y="Delta", color="Capacity change")
         st.dataframe(sen, hide_index=True, use_container_width=True)
         st.caption("Each result is a separate integer optimization; these are not LP shadow prices.")
         st.subheader("Demand and capacity scenarios")
